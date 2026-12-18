@@ -1,5 +1,5 @@
 // Generates lib/src/sayyor_data.dart from the Q3-2026 mobile reception
-// schedule in C:/Users/User/Downloads/jadval.md.
+// schedule in %USERPROFILE%/Downloads/jadval.md (run from the repo root).
 import 'dart:io';
 
 const vowels = 'аеёиоуўэюяАЕЁИОУЎЭЮЯ';
@@ -124,7 +124,7 @@ int sortKey(String date) {
 }
 
 void main() {
-  final lines = File('C:/Users/User/Downloads/jadval.md').readAsLinesSync();
+  final lines = File('${Platform.environment['USERPROFILE']}/Downloads/jadval.md').readAsLinesSync();
   final rows = <List<String>>[];
   for (var line in lines) {
     line = line.trim();
@@ -248,7 +248,7 @@ class SayyorData {
   b.writeln('  ];');
   b.writeln('}');
 
-  File('C:/flutter_projects/info_kiosk/lib/src/sayyor_data.dart')
+  File('lib/src/sayyor_data.dart')
       .writeAsStringSync(b.toString());
   final total = rows.length;
   stdout.writeln('OK: ${orgNames.length} orgs, $total visits');

@@ -26,7 +26,7 @@ for ($dx = 0; $dx -lt 5; $dx++) {
   }
 }
 $g.Dispose()
-$out = "C:\flutter_projects\info_kiosk\assets\images\office_map.png"
+$out = Join-Path (Split-Path -Parent $PSScriptRoot) "assets\images\office_map.png"
 $bmp.Save($out, [System.Drawing.Imaging.ImageFormat]::Png)
 $bmp.Dispose()
 
